@@ -1,156 +1,260 @@
+/* =========================================================
+   COLORS + FONTS
+   Change these to restyle the whole site.
+   ========================================================= */
 :root {
-    --bg: #fbfaf8;
-    --ink: #1f1d1a;
-    --muted: #6b665e;
-    --line: #e4e0d8;
-    --accent: #8a2d4a;      /* deep berry */
-    --accent-soft: #f4e6eb;
+    --bg: #ffffff;
+    --ink: #0e0e0e;
+    --muted: #707070;
+    --line: #e8e8e8;
+    --accent: #e0115f;        /* raspberry pink */
+    --accent-soft: #fdeef3;
+    --warn: #c2410c;
+
+    /* label colors: keep these matching the notebook plots */
     --small: #4c72b0;
     --fit: #9a958c;
     --large: #dd8452;
-    --good: #2f7d4f;
-    --warn: #b5481f;
+
+    --display: "Bricolage Grotesque", Helvetica, sans-serif;
+    --body: "Karla", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", Menlo, Consolas, monospace;
 }
+
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--body);
     font-size: 18px;
     line-height: 1.55;
     color: var(--ink);
     background: var(--bg);
 }
 
-/* ---------- header ---------- */
+/* =========================================================
+   HEADER (black "magazine cover" band)
+   ========================================================= */
 header {
-    padding: 28px 30px 0;
-    max-width: 1100px;
-    margin: 0 auto;
+    background: var(--ink);
+    color: #fff;
+    padding: 48px 0 40px;
 }
-header h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 2.1rem;
-    margin: 0 0 4px;
-    letter-spacing: -0.01em;
-}
-header p.sub { margin: 0; color: var(--muted); }
+header .inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
 
-/* ---------- tabs ---------- */
+.kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+}
+
+header h1 {
+    font-family: var(--display);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin: 0 0 14px;
+}
+header h1 span { color: var(--accent); }   /* the pink word in the title */
+header .sub { margin: 0; color: #bdbdbd; max-width: 60ch; }
+
+/* =========================================================
+   TABS
+   ========================================================= */
 nav.tabs {
     position: sticky;
     top: 0;
     z-index: 10;
     background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    margin-top: 20px;
+    border-bottom: 2px solid var(--ink);
 }
 nav.tabs .inner {
     max-width: 1100px;
     margin: 0 auto;
     padding: 0 40px;
     display: flex;
-    gap: 4px;
     overflow-x: auto;
 }
 nav.tabs button {
-    font: inherit;
-    font-size: 0.95rem;
+    font-family: var(--body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     background: none;
     border: none;
-    border-bottom: 3px solid transparent;
-    padding: 14px 16px 11px;
+    padding: 18px 20px;
     color: var(--muted);
     cursor: pointer;
     white-space: nowrap;
 }
-nav.tabs button .num {
-    display: inline-block;
-    width: 22px; height: 22px;
-    line-height: 22px;
-    text-align: center;
-    border-radius: 50%;
-    background: var(--line);
-    color: var(--ink);
-    font-size: 0.8rem;
-    margin-right: 6px;
-}
-nav.tabs button.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
-nav.tabs button.active .num { background: var(--accent); color: #fff; }
+nav.tabs button .num { margin-right: 8px; color: var(--line); }
 nav.tabs button:hover { color: var(--ink); }
+nav.tabs button.active { background: var(--ink); color: #fff; }
+nav.tabs button.active .num { color: var(--accent); }
 
-/* ---------- sections ---------- */
-main { max-width: 1100px; margin: 0 auto; padding: 32px 30px 60px; }
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+main { max-width: 1100px; margin: 0 auto; padding: 48px 40px 60px; }
 section.tab { display: none; }
 section.tab.active { display: block; }
+
+/* big "01" + title + one-line summary at the top of each tab */
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+}
+.big-num {
+    font-family: var(--display);
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 0.8;
+    color: var(--accent);
+    letter-spacing: -0.05em;
+}
 h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.7rem;
-    margin: 0 0 18px;
+    font-family: var(--display);
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 0 0 6px;
 }
-h3 { font-size: 1.1rem; margin: 32px 0 10px; color: var(--accent); }
-p, li { max-width: 75ch; }
+.lede { margin: 0; color: var(--muted); font-size: 1.1rem; }
 
-.callout {
-    background: var(--accent-soft);
-    border-left: 4px solid var(--accent);
-    padding: 14px 18px;
-    border-radius: 4px;
-    margin: 18px 0;
-}
-.callout.warn { background: #fbeee8; border-left-color: var(--warn); }
-.todo {
-    background: #fff6d6;
-    border: 1px dashed #d4b23c;
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-size: 0.85em;
-}
-
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
-
-figure { margin: 18px 0; }
-figure img { width: 100%; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
-figure .missing {
-    border: 2px dashed var(--line);
-    border-radius: 4px;
-    padding: 50px 20px;
-    text-align: center;
+h3 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
     color: var(--muted);
-    font-size: 0.9rem;
-    background: #fff;
+    margin: 44px 0 14px;
 }
-figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+p, li { max-width: 75ch; }
+code { font-family: var(--mono); font-size: 0.85em; background: #f4f4f4; padding: 1px 5px; }
 
-/* ---------- tables ---------- */
-table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 0.92rem; background: #fff; }
-th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+/* =========================================================
+   STAT CARDS (big number + label)
+   ========================================================= */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+.stat { border: 2px solid var(--ink); padding: 20px 22px; }
+.stat-value {
+    font-family: var(--display);
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+.stat-label { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
+.stat.dark { background: var(--ink); color: #fff; }
+.stat.dark .stat-value { color: var(--accent); }
+.stat.dark .stat-label { color: #bdbdbd; }
+
+/* =========================================================
+   CARDS (simple boxes in a grid)
+   ========================================================= */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0; }
+.cards.three { grid-template-columns: repeat(3, 1fr); }
+.card { background: #f6f6f6; padding: 20px 22px; }
+.card h4 { margin: 0 0 6px; font-family: var(--display); font-size: 1.15rem; font-weight: 800; }
+.card p { margin: 0; font-size: 0.95rem; color: #333; }
+.card .step { font-family: var(--display); font-weight: 800; color: var(--accent); font-size: 0.9rem; }
+
+/* =========================================================
+   LABEL SPLIT BAR (small / fit / large)
+   ========================================================= */
+.split-bar { display: flex; height: 54px; margin: 12px 0 6px; font-weight: 700; color: #fff; font-size: 0.9rem; }
+.split-bar div { display: flex; align-items: center; justify-content: center; }
+.split-bar .s { background: var(--small); }
+.split-bar .f { background: var(--fit); }
+.split-bar .l { background: var(--large); }
+
+/* =========================================================
+   BAR CHART (width = score as a percent)
+   ========================================================= */
+.bars { margin: 16px 0; }
+.bar-row { display: grid; grid-template-columns: 240px 1fr 60px; align-items: center; gap: 14px; margin: 8px 0; font-size: 0.95rem; }
+.bar-track { background: #f1f1f1; height: 28px; }
+.bar-fill { background: var(--ink); height: 100%; }
+.bar-fill.best { background: var(--accent); }
+.bar-fill.leaky { background: repeating-linear-gradient(45deg, var(--warn), var(--warn) 6px, #e2784a 6px, #e2784a 12px); }
+.bar-value { font-family: var(--mono); font-size: 0.9rem; text-align: right; }
+
+/* =========================================================
+   CALLOUTS
+   ========================================================= */
+.callout { background: var(--accent-soft); border-left: 6px solid var(--accent); padding: 18px 22px; margin: 24px 0; }
+.callout.warn { background: #fff1ea; border-left-color: var(--warn); }
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 0.92rem; }
+th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); }
 th:first-child, td:first-child { text-align: left; }
-thead th { border-bottom: 2px solid var(--ink); font-weight: 600; }
-tr.best td { background: #eaf4ee; font-weight: 600; }
+thead th { border-bottom: 2px solid var(--ink); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+tr.best td { background: var(--accent-soft); font-weight: 700; }
 tr.leaky td { color: var(--warn); }
-tr.group td { background: #f3f1ec; font-weight: 600; text-align: left; font-size: 0.85rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); }
+tr.group td { background: var(--ink); color: #fff; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; text-align: left; }
 
-.formula {
-    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
-    background: #fff;
-    border: 1px solid var(--line);
-    padding: 12px 16px;
-    border-radius: 4px;
-    font-size: 0.95rem;
-    overflow-x: auto;
-}
-.pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; color: #fff; }
+details { margin: 16px 0; }
+details summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+
+/* =========================================================
+   FORMULA, PILLS, WORD LISTS
+   ========================================================= */
+.formula { font-family: var(--mono); background: var(--ink); color: #fff; padding: 16px 20px; font-size: 0.95rem; overflow-x: auto; margin: 12px 0; }
+.pill { display: inline-block; padding: 2px 10px; font-size: 0.8rem; font-weight: 700; color: #fff; }
 .pill.small { background: var(--small); }
 .pill.fit { background: var(--fit); }
 .pill.large { background: var(--large); }
 
-footer.navfoot { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); }
+.words { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.words div { padding: 16px 18px; font-size: 0.92rem; color: #fff; }
+.words .s { background: var(--small); }
+.words .f { background: var(--fit); }
+.words .l { background: var(--large); }
+.words strong { display: block; font-family: var(--display); font-size: 1.2rem; margin-bottom: 6px; }
+
+/* =========================================================
+   FIGURES
+   ========================================================= */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+figure { margin: 0; }
+figure img { width: 100%; border: 1px solid var(--line); }
+figure .missing { border: 2px dashed var(--line); padding: 50px 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
+
+.todo { background: #fff6d6; border: 1px dashed #d4b23c; padding: 1px 6px; font-size: 0.85em; }
+
+/* =========================================================
+   PREV / NEXT FOOTER
+   ========================================================= */
+footer.navfoot { display: flex; justify-content: space-between; margin-top: 56px; padding-top: 20px; border-top: 2px solid var(--ink); }
 footer.navfoot button {
-font: inherit; font-size: 0.95rem;
-background: none; border: 1px solid var(--line); border-radius: 4px;
-padding: 8px 14px; cursor: pointer; color: var(--ink);
+    font-family: var(--body); font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: none; border: 2px solid var(--ink); padding: 10px 18px; cursor: pointer;
 }
-footer.navfoot button:hover { border-color: var(--accent); }
+footer.navfoot button:hover { background: var(--ink); color: #fff; }
 footer.navfoot button:disabled { visibility: hidden; }
 .hint { color: var(--muted); font-size: 0.8rem; align-self: center; }
+
+/* =========================================================
+   SMALL SCREENS
+   ========================================================= */
+@media (max-width: 800px) {
+    .stats, .cards, .cards.three, .grid2, .words { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 130px 1fr 50px; }
+    header h1 { font-size: 2.6rem; }
+    .big-num { font-size: 4rem; }
+}
